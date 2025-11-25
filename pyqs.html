@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Year Questions (PYQs) | AKTU GALLERY</title>
+    <meta name="description"
+        content="Download AKTU Previous Year Question Papers (PYQs) for all branches from NotesGallery.">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme-auth-additions.css">
+    <link rel="stylesheet" href="chatbot-fix.css">
+    <style>
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .year-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .year-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .year-list li:last-child {
+            border-bottom: none;
+        }
+
+        .year-badge {
+            background: var(--gradient-main);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="favicon.png" alt="Logo">
+                AKTU<span class="highlight">GALLERY</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="mechanical.html">Mechanical</a></li>
+                <li><a href="cse.html">CSE</a></li>
+                <li><a href="pyqs.html" class="active">PYQs</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#" class="auth-btn" id="loginBtn">Login</a></li>
+                <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+    <header class="hero" style="padding-bottom: 2rem;">
+        <div class="container hero-content">
+            <h1 class="hero-title">Previous Year <span class="gradient-text">Questions</span></h1>
+            <p class="hero-subtitle" id="subtitle">Practice with past papers to understand the exam pattern and score
+                better.</p>
+        </div>
+    </header>
+    <section class="features">
+        <div class="container">
+            <div class="back-btn hidden" id="backBtn" onclick="showCategories()">← Back to Branches</div>
+            <div class="features-grid" id="categoryView">
+                <div class="card branch-card" onclick="showPYQs('CSE', 'Computer Science Engineering')">
+                    <div class="card-content">
+                        <div class="card-icon">💻</div>
+                        <h3>CSE PYQs</h3>
+                        <p>Previous year papers for all CSE subjects across multiple years.</p>
+                        <span class="card-link">View Papers →</span>
+                    </div>
+                </div>
+                <div class="card branch-card" onclick="showPYQs('Mechanical', 'Mechanical Engineering')">
+                    <div class="card-content">
+                        <div class="card-icon">⚙️</div>
+                        <h3>Mechanical PYQs</h3>
+                        <p>Previous year papers for all Mechanical subjects across multiple years.</p>
+                        <span class="card-link">View Papers →</span>
+                    </div>
+                </div>
+                <div class="card branch-card" onclick="showPYQs('Electrical', 'Electrical Engineering')">
+                    <div class="card-content">
+                        <div class="card-icon">⚡</div>
+                        <h3>Electrical PYQs</h3>
+                        <p>Previous year papers for all Electrical subjects across multiple years.</p>
+                        <span class="card-link">View Papers →</span>
+                    </div>
+                </div>
+                <div class="card branch-card" onclick="showPYQs('Civil', 'Civil Engineering')">
+                    <div class="card-content">
+                        <div class="card-icon">🏗️</div>
+                        <h3>Civil PYQs</h3>
+                        <p>Previous year papers for all Civil subjects across multiple years.</p>
+                        <span class="card-link">View Papers →</span>
+                    </div>
+                </div>
+                <div class="card branch-card" onclick="showPYQs('IT', 'Information Technology')">
+                    <div class="card-content">
+                        <div class="card-icon">🖥️</div>
+                        <h3>IT PYQs</h3>
+                        <p>Previous year papers for all IT subjects across multiple years.</p>
+                        <span class="card-link">View Papers →</span>
+                    </div>
+                </div>
+                <div class="card branch-card" onclick="showPYQs('ECE', 'Electronics Engineering')">
+                    <div class="card-content">
+                        <div class="card-icon">📡</div>
+                        <h3>ECE PYQs</h3>
+                        <p>Previous year papers for all ECE subjects across multiple years.</p>
+                        <span class="card-link">View Papers →</span>
+                    </div>
+                </div>
+            </div>
+            <div class="resources-grid hidden" id="pyqsView"></div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AKTU<span class="highlight">GALLERY</span></a>
+                <p>Your one-stop platform to access PDFs, Quantum books, and blogs to crack AKTU semester exams with
+                    confidence.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="resources.html">Download PDFs</a></li>
+                    <li><a href="blog.html">Important Blogs</a></li>
+                    <li><a href="index.html#faq">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AKTU GALLERY. All rights reserved. Powered by <a href="https://notesgallery.com"
+                    target="_blank" style="color: var(--accent-primary);">NotesGallery</a></p>
+        </div>
+    </footer>
+    <script src="firebase-auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const branchLinks = {
+            'CSE': {
+                '1st Year': 'https://notesgallery.com/aktu-pyqs/1st-year-pyqs/',
+                '2nd Year': 'https://notesgallery.com/aktu-pyqs/aktu-2nd-year-pyqs/cse-2nd-year-pyqs-pdf/',
+                '3rd Year': 'https://notesgallery.com/aktu-pyqs/aktu-3rd-year-pyqs/aktu-cse-3rd-year-pyqs/'
+            },
+            'Mechanical': {
+                '1st Year': 'https://notesgallery.com/aktu-pyqs/1st-year-pyqs/',
+                '2nd Year': 'https://notesgallery.com/aktu-pyqs/aktu-2nd-year-pyqs/mechanical-2nd-year-pyqs/',
+                '3rd Year': 'https://notesgallery.com/aktu-pyqs/aktu-3rd-year-pyqs/mechanical-3rd-year-pyqs/'
+            },
+            'Electrical': {
+                '1st Year': 'https://notesgallery.com/aktu-pyqs/1st-year-pyqs/',
+                '2nd Year': 'https://notesgallery.com/aktu-pyqs/aktu-2nd-year-pyqs/eee-en-2nd-year-pyqs/',
+                '3rd Year': 'https://notesgallery.com/aktu-pyqs/aktu-3rd-year-pyqs/eee-ee-3rd-year-pyqs/'
+            },
+            'Civil': {
+                '1st Year': 'https://notesgallery.com/aktu-pyqs/1st-year-pyqs/',
+                '2nd Year': 'https://notesgallery.com/aktu-pyqs/aktu-2nd-year-pyqs/civil-2nd-year-pyqs/',
+                '3rd Year': 'https://notesgallery.com/aktu-pyqs/aktu-3rd-year-pyqs/civil-3rd-year-pyqs/'
+            },
+            'IT': {
+                '1st Year': 'https://notesgallery.com/aktu-pyqs/1st-year-pyqs/',
+                '2nd Year': 'https://notesgallery.com/aktu-pyqs/aktu-2nd-year-pyqs/it-2nd-year-pyqs/',
+                '3rd Year': 'https://notesgallery.com/aktu-pyqs/aktu-3rd-year-pyqs/it-3rd-year-pyqs/'
+            },
+            'ECE': {
+                '1st Year': 'https://notesgallery.com/aktu-pyqs/1st-year-pyqs/',
+                '2nd Year': 'https://notesgallery.com/aktu-pyqs/aktu-2nd-year-pyqs/ece-2nd-year-pyqs/',
+                '3rd Year': 'https://notesgallery.com/aktu-pyqs/aktu-3rd-year-pyqs/ece-3rd-year-pyqs/'
+            }
+        };
+        function showPYQs(branch, fullName) {
+            document.getElementById('categoryView').classList.add('hidden');
+            document.getElementById('pyqsView').classList.remove('hidden');
+            document.getElementById('backBtn').classList.remove('hidden');
+            document.getElementById('subtitle').textContent = `${fullName} - Previous Year Question Papers`;
+            const links = branchLinks[branch];
+            const img = branch === 'CSE' || branch === 'IT' ? 'cse-card.png' : 'mech-card.png';
+            document.getElementById('pyqsView').innerHTML = `
+                <div class="resource-card">
+                    <div class="resource-thumbnail-container">
+                        <img src="${img}" alt="1st Year PYQs" class="resource-thumbnail">
+                        <div class="resource-overlay"><span class="resource-category">1st Year</span></div>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">1st Year PYQs</h3>
+                        <p class="resource-desc">Complete set of previous year question papers for 1st year ${fullName}.</p>
+                        <ul class="year-list">
+                            <li><span>📄 All Semester Papers</span><span class="year-badge">Available</span></li>
+                            <li><span>📊 Subject-wise PDFs</span><span class="year-badge">Organized</span></li>
+                            <li><span>✅ High Quality Scans</span><span class="year-badge">Clear</span></li>
+                        </ul>
+                        <div class="resource-footer">
+                            <div class="subject-info"><span class="label">Source</span><span class="code">NotesGallery</span></div>
+                            <a href="${links['1st Year']}" target="_blank" class="download-btn">View PYQs</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-thumbnail-container">
+                        <img src="${img}" alt="2nd Year PYQs" class="resource-thumbnail">
+                        <div class="resource-overlay"><span class="resource-category">2nd Year</span></div>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">2nd Year PYQs</h3>
+                        <p class="resource-desc">Complete set of previous year question papers for 2nd year ${fullName}.</p>
+                        <ul class="year-list">
+                            <li><span>📄 All Semester Papers</span><span class="year-badge">Available</span></li>
+                            <li><span>📊 Subject-wise PDFs</span><span class="year-badge">Organized</span></li>
+                            <li><span>✅ High Quality Scans</span><span class="year-badge">Clear</span></li>
+                        </ul>
+                        <div class="resource-footer">
+                            <div class="subject-info"><span class="label">Source</span><span class="code">NotesGallery</span></div>
+                            <a href="${links['2nd Year']}" target="_blank" class="download-btn">View PYQs</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-thumbnail-container">
+                        <img src="${img}" alt="3rd Year PYQs" class="resource-thumbnail">
+                        <div class="resource-overlay"><span class="resource-category">3rd Year</span></div>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">3rd Year PYQs</h3>
+                        <p class="resource-desc">Complete set of previous year question papers for 3rd year ${fullName}.</p>
+                        <ul class="year-list">
+                            <li><span>📄 All Semester Papers</span><span class="year-badge">Available</span></li>
+                            <li><span>📊 Subject-wise PDFs</span><span class="year-badge">Organized</span></li>
+                            <li><span>✅ High Quality Scans</span><span class="year-badge">Clear</span></li>
+                        </ul>
+                        <div class="resource-footer">
+                            <div class="subject-info"><span class="label">Source</span><span class="code">NotesGallery</span></div>
+                            <a href="${links['3rd Year']}" target="_blank" class="download-btn">View PYQs</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function showCategories() {
+            document.getElementById('categoryView').classList.remove('hidden');
+            document.getElementById('pyqsView').classList.add('hidden');
+            document.getElementById('backBtn').classList.add('hidden');
+            document.getElementById('subtitle').textContent = 'Practice with past papers to understand the exam pattern and score better.';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>

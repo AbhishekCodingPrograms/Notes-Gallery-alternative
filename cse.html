@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Science | AKTU GALLERY</title>
+    <meta name="description"
+        content="Download AKTU Computer Science (CSE) Quantum notes, books, and previous year papers from NotesGallery.">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme-auth-additions.css">
+    <link rel="stylesheet" href="chatbot-fix.css">
+    <style>
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="favicon.png" alt="Logo">
+                AKTU<span class="highlight">GALLERY</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="mechanical.html">Mechanical</a></li>
+                <li><a href="cse.html" class="active">CSE</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#" class="auth-btn" id="loginBtn">Login</a></li>
+                <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+    <header class="hero" style="padding-bottom: 2rem;">
+        <div class="container hero-content">
+            <h1 class="hero-title">Computer <span class="gradient-text">Science</span></h1>
+            <p class="hero-subtitle" id="subtitle">Access Quantum, Notes, and PYQs for all CSE semesters.</p>
+        </div>
+    </header>
+    <section class="features">
+        <div class="container">
+            <div class="back-btn hidden" id="backBtn" onclick="showSemesters()">← Back to Semesters</div>
+            <div class="features-grid" id="semesterView">
+                <div class="card branch-card" onclick="showResources('1st Year')">
+                    <div class="card-content">
+                        <div class="card-icon">1️⃣</div>
+                        <h3>1st Year</h3>
+                        <p>Physics, Chemistry, Math, and basic engineering subjects.</p>
+                        <span class="card-link">View Resources →</span>
+                    </div>
+                </div>
+                <div class="card branch-card" onclick="showResources('2nd Year')">
+                    <div class="card-content">
+                        <div class="card-icon">2️⃣</div>
+                        <h3>2nd Year</h3>
+                        <p>Data Structures, COA, DSTL, and more.</p>
+                        <span class="card-link">View Resources →</span>
+                    </div>
+                </div>
+                <div class="card branch-card" onclick="showResources('3rd Year')">
+                    <div class="card-content">
+                        <div class="card-icon">3️⃣</div>
+                        <h3>3rd Year</h3>
+                        <p>DBMS, DAA, Compiler Design, and Web Technology.</p>
+                        <span class="card-link">View Resources →</span>
+                    </div>
+                </div>
+                <div class="card branch-card" onclick="showResources('4th Year')">
+                    <div class="card-content">
+                        <div class="card-icon">4️⃣</div>
+                        <h3>4th Year</h3>
+                        <p>AI, Machine Learning, Cloud Computing, and Electives.</p>
+                        <span class="card-link">View Resources →</span>
+                    </div>
+                </div>
+            </div>
+            <div class="resources-grid hidden" id="resourcesView"></div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AKTU<span class="highlight">GALLERY</span></a>
+                <p>Your one-stop platform to access PDFs, Quantum books, and blogs to crack AKTU semester exams with
+                    confidence.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="resources.html">Download PDFs</a></li>
+                    <li><a href="blog.html">Important Blogs</a></li>
+                    <li><a href="index.html#faq">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AKTU GALLERY. All rights reserved. Powered by <a href="https://notesgallery.com"
+                    target="_blank" style="color: var(--accent-primary);">NotesGallery</a></p>
+        </div>
+    </footer>
+    <script src="firebase-auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const links = {
+            '1st Year': {
+                pyq: 'https://notesgallery.com/aktu-pyqs/1st-year-pyqs/',
+                notes: 'https://notesgallery.com/aktu-notes/',
+                syllabus: 'https://notesgallery.com/category/aktu-syllabus/'
+            },
+            '2nd Year': {
+                pyq: 'https://notesgallery.com/aktu-pyqs/aktu-2nd-year-pyqs/cse-2nd-year-pyqs-pdf/',
+                notes: 'https://notesgallery.com/aktu-notes/',
+                syllabus: 'https://notesgallery.com/category/aktu-syllabus/'
+            },
+            '3rd Year': {
+                pyq: 'https://notesgallery.com/aktu-pyqs/aktu-3rd-year-pyqs/aktu-cse-3rd-year-pyqs/',
+                notes: 'https://notesgallery.com/aktu-notes/',
+                syllabus: 'https://notesgallery.com/category/aktu-syllabus/',
+                quantum: 'https://notesgallery.com/quantum-series-pdfs/'
+            },
+            '4th Year': {
+                pyq: 'https://notesgallery.com/aktu-pyqs/',
+                notes: 'https://notesgallery.com/aktu-notes/',
+                syllabus: 'https://notesgallery.com/category/aktu-syllabus/'
+            }
+        };
+        function showResources(year) {
+            document.getElementById('semesterView').classList.add('hidden');
+            document.getElementById('resourcesView').classList.remove('hidden');
+            document.getElementById('backBtn').classList.remove('hidden');
+            document.getElementById('subtitle').textContent = `${year} - Computer Science Engineering Resources`;
+            const yearLinks = links[year];
+            document.getElementById('resourcesView').innerHTML = `
+                <div class="resource-card">
+                    <div class="resource-thumbnail-container">
+                        <img src="cse-card.png" alt="Syllabus" class="resource-thumbnail">
+                        <div class="resource-overlay"><span class="resource-category">Syllabus</span></div>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">${year} Syllabus</h3>
+                        <p class="resource-desc">Complete syllabus for ${year} Computer Science.</p>
+                        <div class="resource-footer">
+                            <div class="subject-info"><span class="label">Source</span><span class="code">NotesGallery</span></div>
+                            <a href="${yearLinks.syllabus}" target="_blank" class="download-btn">View Syllabus</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-thumbnail-container">
+                        <img src="mech-card.png" alt="Notes" class="resource-thumbnail">
+                        <div class="resource-overlay"><span class="resource-category">Notes</span></div>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">${year} Notes</h3>
+                        <p class="resource-desc">Comprehensive notes and study materials.</p>
+                        <div class="resource-footer">
+                            <div class="subject-info"><span class="label">Source</span><span class="code">NotesGallery</span></div>
+                            <a href="${yearLinks.notes}" target="_blank" class="download-btn">View Notes</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-thumbnail-container">
+                        <img src="cse-card.png" alt="PYQs" class="resource-thumbnail">
+                        <div class="resource-overlay"><span class="resource-category">PYQs</span></div>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">${year} Previous Year Questions</h3>
+                        <p class="resource-desc">Previous year question papers for exam preparation.</p>
+                        <div class="resource-footer">
+                            <div class="subject-info"><span class="label">Source</span><span class="code">NotesGallery</span></div>
+                            <a href="${yearLinks.pyq}" target="_blank" class="download-btn">View PYQs</a>
+                        </div>
+                    </div>
+                </div>
+                ${yearLinks.quantum ? `<div class="resource-card">
+                    <div class="resource-thumbnail-container">
+                        <img src="mech-card.png" alt="Quantum" class="resource-thumbnail">
+                        <div class="resource-overlay"><span class="resource-category">Quantum</span></div>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">${year} Quantum PDFs</h3>
+                        <p class="resource-desc">Complete Quantum series PDFs for quick revision.</p>
+                        <div class="resource-footer">
+                            <div class="subject-info"><span class="label">Source</span><span class="code">NotesGallery</span></div>
+                            <a href="${yearLinks.quantum}" target="_blank" class="download-btn">View Quantum</a>
+                        </div>
+                    </div>
+                </div>` : ''}
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function showSemesters() {
+            document.getElementById('semesterView').classList.remove('hidden');
+            document.getElementById('resourcesView').classList.add('hidden');
+            document.getElementById('backBtn').classList.add('hidden');
+            document.getElementById('subtitle').textContent = 'Access Quantum, Notes, and PYQs for all CSE semesters.';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+/* CHATBOT ICON FIX - Add this to your HTML or CSS */
+
+/* Ensure chatbot button is visible */
+.chatbot-toggler {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    height: 60px !important;
+    width: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 1000 !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #00f2ff 0%, #7000ff 100%) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 4px 20px rgba(0, 242, 255, 0.4) !important;
+    transition: all 0.3s ease !important;
+}
+
+.chatbot-toggler svg {
+    width: 28px !important;
+    height: 28px !important;
+    display: block !important;
+}
+
+.chatbot-toggler:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 6px 30px rgba(0, 242, 255, 0.6) !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .chatbot-toggler {
+        bottom: 20px !important;
+        right: 20px !important;
+        height: 56px !important;
+        width: 56px !important;
+    }
+
+    .chatbot-toggler svg {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .chatbot-toggler {
+        bottom: 15px !important;
+        right: 15px !important;
+        height: 50px !important;
+        width: 50px !important;
+    }
+
+    .chatbot-toggler svg {
+        width: 22px !important;
+        height: 22px !important;
+    }
+}

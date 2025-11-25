@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post | AKTU GALLERY</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme-auth-additions.css">
+    <link rel="stylesheet" href="chatbot-fix.css">
+    <style>
+        /* Blog Post Specific Styles */
+        .blog-post-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: calc(var(--nav-height) + 3rem) 20px 4rem;
+        }
+
+        .post-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .post-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .post-category {
+            background: var(--gradient-main);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .post-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .post-content h2,
+        .post-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        .post-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .post-content ul,
+        .post-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        .post-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .post-content strong {
+            color: var(--accent-primary);
+        }
+
+        .back-to-blog {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .back-to-blog:hover {
+            transform: translateX(-5px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .post-title {
+                font-size: 2rem;
+            }
+
+            .post-content {
+                padding: 2rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .blog-post-container {
+                padding: calc(var(--nav-height) + 2rem) 15px 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="favicon.png" alt="Logo">
+                AKTU<span class="highlight">GALLERY</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="mechanical.html">Mechanical</a></li>
+                <li><a href="cse.html">CSE</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#" class="auth-btn" id="loginBtn">Login</a></li>
+                <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="blog-post-container">
+        <a href="blog.html" class="back-to-blog">← Back to Blog</a>
+
+        <div id="blogPostContent">
+            <div class="loading">Loading blog post...</div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AKTU<span class="highlight">GALLERY</span></a>
+                <p>Your one-stop platform to access PDFs, Quantum books, and blogs to crack AKTU semester exams with
+                    confidence.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="resources.html">Download PDFs</a></li>
+                    <li><a href="blog.html">Important Blogs</a></li>
+                    <li><a href="index.html#faq">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AKTU GALLERY. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="cms.js"></script>
+    <script src="firebase-auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const blogId = urlParams.get('id');
+            const container = document.getElementById('blogPostContent');
+
+            if (!blogId) {
+                container.innerHTML = `
+                    <div class="post-header">
+                        <h1 class="post-title">Blog Not Found</h1>
+                        <p style="color: var(--text-secondary);">The blog post you're looking for doesn't exist.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const blog = cms.getById('blogs', blogId);
+
+            if (blog) {
+                document.title = `${blog.title} | AKTU GALLERY`;
+                container.innerHTML = `
+                    <div class="post-header">
+                        <h1 class="post-title">${blog.title}</h1>
+                        <div class="post-meta">
+                            ${blog.category ? `<span class="post-category">${blog.category}</span>` : ''}
+                            <span>📅 ${blog.date}</span>
+                            <span>✍️ ${blog.author || 'Admin'}</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        ${blog.content || `<p>${blog.excerpt}</p>`}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="post-header">
+                        <h1 class="post-title">Blog Not Found</h1>
+                        <p style="color: var(--text-secondary);">The blog post you're looking for doesn't exist.</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>

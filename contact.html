@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | AKTU GALLERY</title>
+    <meta name="description" content="Get in touch with the AKTU GALLERY team.">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="favicon.png" alt="Logo">
+                AKTU<span class="highlight">GALLERY</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="mechanical.html">Mechanical</a></li>
+                <li><a href="cse.html">CSE</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="https://t.me/aktu_brand" target="_blank" class="btn-primary">Join Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding-bottom: 2rem;">
+        <div class="container hero-content">
+            <h1 class="hero-title">Contact <span class="gradient-text">Us</span></h1>
+            <p class="hero-subtitle">Have questions or suggestions? We'd love to hear from you.</p>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <div class="card-content">
+                    <form style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label for="name" style="color: var(--text-secondary);">Name</label>
+                            <input type="text" id="name"
+                                style="padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; outline: none;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label for="email" style="color: var(--text-secondary);">Email</label>
+                            <input type="email" id="email"
+                                style="padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; outline: none;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label for="message" style="color: var(--text-secondary);">Message</label>
+                            <textarea id="message" rows="5"
+                                style="padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; outline: none; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary"
+                            style="border: none; cursor: pointer; font-size: 1rem;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AKTU<span class="highlight">GALLERY</span></a>
+                <p>Your one-stop platform to access PDFs, Quantum books, and blogs to crack AKTU semester exams with
+                    confidence.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="resources.html">Download PDFs</a></li>
+                    <li><a href="blog.html">Important Blogs</a></li>
+                    <li><a href="index.html#faq">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AKTU GALLERY. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

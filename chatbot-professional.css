@@ -1,0 +1,38 @@
+/* Professional Circular Chatbot Button */
+.chatbot-toggler {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    outline: none;
+    border: none;
+    height: 60px;
+    width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    border-radius: 50%;
+    background: var(--gradient-main);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 242, 255, 0.4);
+}
+
+.chatbot-toggler svg {
+    width: 28px;
+    height: 28px;
+    transition: transform 0.3s ease;
+}
+
+.chatbot-toggler:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(0, 242, 255, 0.6);
+}
+
+.chatbot-toggler:hover svg {
+    transform: rotate(10deg);
+}
+
+body.show-chatbot .chatbot-toggler {
+    transform: rotate(90deg);
+}

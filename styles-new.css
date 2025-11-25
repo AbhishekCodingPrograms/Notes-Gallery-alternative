@@ -1,0 +1,86 @@
+/* ===== AKTU GALLERY - Complete Styles ===== */
+
+/* CSS Variables */
+:root {
+    --bg-color: #0a0a0f;
+    --card-bg: #13131f;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b0;
+    --accent-primary: #00f2ff;
+    --accent-secondary: #7000ff;
+    --gradient-main: linear-gradient(135deg, #00f2ff 0%, #7000ff 100%);
+    --nav-height: 80px;
+    --border-radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+[data-theme="light"] {
+    --bg-color: #ffffff;
+    --card-bg: #f5f5f7;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --accent-primary: #0066cc;
+    --accent-secondary: #5000cc;
+    --gradient-main: linear-gradient(135deg, #0066cc 0%, #5000cc 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.background-glow {
+    position: fixed;
+    top: -20%;
+    left: -20%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(112, 0, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+.highlight {
+    color: var(--accent-primary);
+}
+
+.gradient-text {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Navbar */
+.navbar {
+    height: var(--nav-height);
+    position: fixed;

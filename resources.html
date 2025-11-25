@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | AKTU GALLERY</title>
+    <meta name="description" content="Download AKTU Quantum books, notes, and previous year papers for all branches.">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme-auth-additions.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="favicon.png" alt="Logo">
+                AKTU<span class="highlight">GALLERY</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="mechanical.html">Mechanical</a></li>
+                <li><a href="cse.html">CSE</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#" class="auth-btn" id="loginBtn">Login</a></li>
+                <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding-bottom: 2rem;">
+        <div class="container hero-content">
+            <h1 class="hero-title">Download <span class="gradient-text">Resources</span></h1>
+            <p class="hero-subtitle">Access the latest Quantum books, notes, and study materials.</p>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <!-- Search and Filter Section -->
+            <div class="resource-filters">
+                <input type="text" id="resourceSearch" class="search-bar-large" placeholder="Search subjects...">
+                <button class="filter-btn active" onclick="filterResources('all')">All</button>
+                <button class="filter-btn" onclick="filterResources('Quantum')">Quantum</button>
+                <button class="filter-btn" onclick="filterResources('Notes')">Notes</button>
+            </div>
+
+            <!-- Resources Grid -->
+            <div class="resources-grid" id="resources-grid">
+                <!-- Resources will be loaded here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AKTU<span class="highlight">GALLERY</span></a>
+                <p>Your one-stop platform to access PDFs, Quantum books, and blogs to crack AKTU semester exams with
+                    confidence.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="resources.html">Download PDFs</a></li>
+                    <li><a href="blog.html">Important Blogs</a></li>
+                    <li><a href="index.html#faq">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AKTU GALLERY. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="cms.js"></script>
+    <script src="firebase-auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('resources-grid');
+            const searchInput = document.getElementById('resourceSearch');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            let currentFilter = 'all';
+            let searchQuery = '';
+
+            function renderResources() {
+                const resources = cms.getAll('resources');
+
+                const filtered = resources.filter(item => {
+                    const matchesFilter = currentFilter === 'all' || item.category === currentFilter;
+                    const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        item.subjectCode.toLowerCase().includes(searchQuery.toLowerCase());
+                    return matchesFilter && matchesSearch;
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-secondary); padding: 3rem;">No resources found. Add some from the <a href="admin.html" style="color: var(--accent-primary);">Admin Panel</a>.</p>';
+                    return;
+                }
+
+                container.innerHTML = filtered.map(item => `
+                    <div class="resource-card">
+                        <div class="resource-thumbnail-container">
+                            <img src="${item.image}" alt="${item.title}" class="resource-thumbnail">
+                            <div class="resource-overlay">
+                                <span class="resource-category">${item.category}</span>
+                            </div>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">${item.title}</h3>
+                            <p class="resource-desc">${item.description}</p>
+                            <div class="resource-footer">
+                                <div class="subject-info">
+                                    <span class="label">Subject Code</span>
+                                    <span class="code">${item.subjectCode}</span>
+                                </div>
+                                <button class="download-btn" onclick="startDownload(this, '${item.downloadLink}')">
+                                    Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Expose filter function to global scope
+            window.filterResources = (category) => {
+                currentFilter = category;
+
+                // Update active button state
+                filterBtns.forEach(btn => {
+                    if ((category === 'all' && btn.textContent === 'All') || btn.textContent === category) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                renderResources();
+            };
+
+            // Search Listener
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderResources();
+            });
+
+            // Download Timer Logic
+            window.startDownload = (btn, link) => {
+                if (btn.classList.contains('downloading')) return;
+
+                const originalText = btn.textContent;
+                btn.classList.add('downloading');
+                let timeLeft = 5;
+
+                btn.textContent = `Downloading in ${timeLeft}s...`;
+
+                const timer = setInterval(() => {
+                    timeLeft--;
+                    btn.textContent = `Downloading in ${timeLeft}s...`;
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        btn.textContent = 'Downloaded!';
+                        btn.classList.remove('downloading');
+                        btn.classList.add('downloaded');
+
+                        // Trigger download
+                        window.open(link, '_blank');
+
+                        // Reset button after 3 seconds
+                        setTimeout(() => {
+                            btn.textContent = originalText;
+                            btn.classList.remove('downloaded');
+                        }, 3000);
+                    }
+                }, 1000);
+            };
+
+            // Initial Render
+            renderResources();
+        });
+    </script>
+</body>
+
+</html>

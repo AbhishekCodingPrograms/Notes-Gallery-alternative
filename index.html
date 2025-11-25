@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU GALLERY | Search Your AKTU Quantum & Notes</title>
+    <meta name="description"
+        content="The ultimate destination for AKTU students to download Quantum books, important notes, and previous year papers to ace semester exams effortlessly.">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme-auth-additions.css">
+    <link rel="stylesheet" href="chatbot-fix.css">
+    <style>
+        /* Nav Search Styles */
+        .nav-search {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-search:focus-within {
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-search input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            width: 200px;
+            font-family: inherit;
+        }
+
+        .nav-search input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .nav-search .search-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-search .search-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-search {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="favicon.png" alt="Logo">
+                AKTU<span class="highlight">GALLERY</span>
+            </a>
+
+            <!-- Search Bar in Navigation -->
+            <div class="nav-search">
+                <input type="text" id="navSearchInput" placeholder="Search subjects, notes...">
+                <button id="navSearchBtn" class="search-btn">🔍</button>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="mechanical.html">Mechanical</a></li>
+                <li><a href="cse.html">CSE</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="#" class="auth-btn" id="loginBtn">Login</a></li>
+                <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">Search Your <span class="gradient-text">AKTU Quantum</span> & Notes</h1>
+            <p class="hero-subtitle">The ultimate destination for AKTU students to ace semester exams effortlessly.</p>
+
+            <div class="branch-cards">
+                <a href="cse.html" class="card branch-card cse-card">
+                    <img src="cse-card.png" alt="Computer Science" class="card-image">
+                    <div class="card-content">
+                        <h3>Computer Science</h3>
+                        <p>Explore algorithms, software development, and emerging technologies.</p>
+                        <span class="card-link">Explore CSE &rarr;</span>
+                    </div>
+                </a>
+                <a href="mechanical.html" class="card branch-card mech-card">
+                    <img src="mech-card.png" alt="Mechanical Engineering" class="card-image">
+                    <div class="card-content">
+                        <h3>Mechanical Engg.</h3>
+                        <p>Dive into the world of machines, design, thermodynamics, and manufacturing.</p>
+                        <span class="card-link">Explore Mechanical &rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="features" id="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span class="highlight">AKTU GALLERY</span>?</h2>
+            <div class="features-grid">
+                <div class="card feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Quantum Books PDF</h3>
+                    <p>Instantly download updated Quantum PDFs for all AKTU subjects like B.Tech, B.Pharm, and MBA.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">✍️</div>
+                    <h3>Handwritten Notes & PYQs</h3>
+                    <p>Get access to high-quality handwritten notes, important questions, and previous year papers.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Exam Tips & AKTU Blogs</h3>
+                    <p>Learn how to prepare smartly with expert blogs, topper strategies, and time-saving hacks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">What is AKTU GALLERY? <span class="icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>AKTU GALLERY is your one-stop platform to access PDFs, Quantum books, and blogs to crack AKTU
+                            semester exams with confidence.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Are the resources free to download? <span
+                            class="icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Yes, most resources provided on our platform are free to download for students.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">How do I prepare using this website? <span
+                            class="icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>Browse your branch, download the relevant Quantum PDFs and notes, and check out our exam tips
+                            blog for strategies.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">How often is content updated? <span class="icon">+</span></button>
+                    <div class="faq-answer">
+                        <p>We regularly update our content to ensure you have the latest syllabus and exam patterns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AKTU<span class="highlight">GALLERY</span></a>
+                <p>Your one-stop platform to access PDFs, Quantum books, and blogs to crack AKTU semester exams with
+                    confidence.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="resources.html">Download PDFs</a></li>
+                    <li><a href="blog.html">Important Blogs</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AKTU GALLERY. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="firebase-auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Connect nav search to existing search functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const navSearchBtn = document.getElementById('navSearchBtn');
+            const navSearchInput = document.getElementById('navSearchInput');
+
+            if (navSearchBtn && navSearchInput) {
+                navSearchBtn.addEventListener('click', () => {
+                    const query = navSearchInput.value.trim().toLowerCase();
+                    if (query) {
+                        if (query.includes('cse') || query.includes('computer') || query.includes('code')) {
+                            window.location.href = 'cse.html';
+                        } else if (query.includes('mech') || query.includes('machine') || query.includes('gear')) {
+                            window.location.href = 'mechanical.html';
+                        } else if (query.includes('pyq') || query.includes('paper') || query.includes('question')) {
+                            window.location.href = 'pyqs.html';
+                        } else if (query.includes('blog') || query.includes('tip') || query.includes('news')) {
+                            window.location.href = 'blog.html';
+                        } else {
+                            window.location.href = 'resources.html';
+                        }
+                    }
+                });
+
+                // Enter key support
+                navSearchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        navSearchBtn.click();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

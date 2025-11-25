@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | AKTU GALLERY</title>
+    <meta name="description" content="Latest updates, exam tips, and study strategies for AKTU students.">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme-auth-additions.css">
+    <link rel="stylesheet" href="chatbot-fix.css">
+    <style>
+        /* Make entire card clickable */
+        .resource-card {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 242, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="favicon.png" alt="Logo">
+                AKTU<span class="highlight">GALLERY</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="mechanical.html">Mechanical</a></li>
+                <li><a href="cse.html">CSE</a></li>
+                <li><a href="pyqs.html">PYQs</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="#" class="auth-btn" id="loginBtn">Login</a></li>
+                <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding-bottom: 2rem;">
+        <div class="container hero-content">
+            <h1 class="hero-title">Latest <span class="gradient-text">Updates</span></h1>
+            <p class="hero-subtitle">Stay informed with the latest news, exam tips, and strategies.</p>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <!-- Search and Filter Section -->
+            <div class="resource-filters">
+                <input type="text" id="blogSearch" class="search-bar-large" placeholder="Search blogs...">
+                <button class="filter-btn active" onclick="filterBlogs('all')">All</button>
+                <button class="filter-btn" onclick="filterBlogs('Tips')">Tips</button>
+                <button class="filter-btn" onclick="filterBlogs('News')">News</button>
+            </div>
+
+            <!-- Blog Grid with Resource Card Style -->
+            <div class="resources-grid" id="blog-grid">
+                <!-- Blogs will be loaded here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AKTU<span class="highlight">GALLERY</span></a>
+                <p>Your one-stop platform to access PDFs, Quantum books, and blogs to crack AKTU semester exams with
+                    confidence.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="resources.html">Download PDFs</a></li>
+                    <li><a href="blog.html">Important Blogs</a></li>
+                    <li><a href="index.html#faq">FAQs</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AKTU GALLERY. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="cms.js"></script>
+    <script src="firebase-auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('blog-grid');
+            const searchInput = document.getElementById('blogSearch');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            let currentFilter = 'all';
+            let searchQuery = '';
+
+            function renderBlogs() {
+                const blogs = cms.getAll('blogs');
+
+                const filtered = blogs.filter(item => {
+                    const matchesFilter = currentFilter === 'all' || item.category === currentFilter;
+                    const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        item.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+                    return matchesFilter && matchesSearch;
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-secondary); padding: 3rem;">No blogs found.</p>';
+                    return;
+                }
+
+                container.innerHTML = filtered.map(blog => `
+                    <div class="resource-card" onclick="window.location.href='blog-post.html?id=${blog.id}'">
+                        <div class="resource-thumbnail-container">
+                            <img src="${blog.image || 'hero-bg.png'}" alt="${blog.title}" class="resource-thumbnail">
+                            <div class="resource-overlay">
+                                <span class="resource-category">${blog.category || 'Blog'}</span>
+                            </div>
+                        </div>
+                        <div class="resource-content">
+                            <h3 class="resource-title">${blog.title}</h3>
+                            <p class="resource-desc">${blog.excerpt}</p>
+                            <div class="resource-footer">
+                                <div class="subject-info">
+                                    <span class="label">Published</span>
+                                    <span class="code">${blog.date}</span>
+                                </div>
+                                <span class="download-btn">
+                                    Read More →
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Expose filter function to global scope
+            window.filterBlogs = (category) => {
+                currentFilter = category;
+
+                // Update active button state
+                filterBtns.forEach(btn => {
+                    if ((category === 'all' && btn.textContent === 'All') || btn.textContent === category) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                renderBlogs();
+            };
+
+            // Search Listener
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderBlogs();
+            });
+
+            // Initial Render
+            renderBlogs();
+        });
+    </script>
+</body>
+
+</html>

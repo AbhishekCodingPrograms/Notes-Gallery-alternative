@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Reset CMS Data</title>
+</head>
+
+<body>
+    <h1>Resetting CMS Data...</h1>
+    <script>
+        // Clear blog data to reload with new blogs
+        localStorage.removeItem('aktu_gallery_blogs');
+        alert('Blog data cleared! The page will now reload with 10 new blogs.');
+        window.location.href = 'blog.html';
+    </script>
+</body>
+
+</html>
